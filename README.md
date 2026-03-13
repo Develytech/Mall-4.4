@@ -787,6 +787,9 @@ Implementation requirements (MUST):
   - restoring the scroll position on close
 - Using only `overflow: hidden` is NOT sufficient if the page can still move on mobile browsers.
 - The fullscreen viewer MUST NOT rely on the gallery section's own scrolling context for page locking.
+- The fullscreen viewer MUST NOT be rendered as a descendant of any transformed or animated section wrapper if that can affect fixed positioning.
+- A fullscreen viewer nested inside an element using `transform`, including `transform: translateY(0)`, is NOT acceptable if it causes the overlay to be fixed relative to the section instead of the viewport.
+- The recommended implementation is to render the mobile fullscreen viewer via a portal mounted to `document.body`.
 
 
 Fullscreen image rules:
@@ -810,6 +813,8 @@ Fullscreen layout separation rules (MUST)
 - Contact or other sections below the gallery MUST never become visible due to fullscreen image layout.
 - The fullscreen viewer MUST use its own fixed-position wrapper and its own centering layout.
 - The fullscreen image MUST not be positioned by normal document flow, margins, or section spacing.
+- The fullscreen viewer SHOULD be mounted outside the normal React section subtree when section-level animation wrappers are used.
+- If section reveal animations use `transform`, the fullscreen viewer MUST be rendered outside that transformed subtree.
 
 
 Close control rules:
